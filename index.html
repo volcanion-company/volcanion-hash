@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Volcanion Hash - Secure cryptography tools including password generator, hash tools, encryption, and encoding utilities.">
+  <meta name="author" content="Volcanion Company">
+  <title>Volcanion Hash - Cryptography Tools</title>
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="src/styles/main.css">
+  
+  <!-- Security Headers via Meta Tags -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  
+  <!-- Favicon (optional - can be added later) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
+</head>
+<body>
+  <!-- Main Application Container -->
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <aside id="app-sidebar" role="navigation" aria-label="Main navigation">
+      <div class="app-header">
+        <h1 class="app-title">🔐 Volcanion Hash</h1>
+        <p class="app-subtitle">Cryptography Tools</p>
+      </div>
+      
+      <!-- Menu will be dynamically populated by app.js -->
+      <nav id="app-menu"></nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="app-main">
+      <div id="app-content" role="main" aria-live="polite">
+        <!-- Feature content will be dynamically loaded here -->
+        <div class="loading-message">
+          <p>Loading application...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 
+    Application Bootstrap
+    Uses ES Modules for modular architecture
+    SECURITY: Web Crypto API used for all cryptographic operations
+  -->
+  <script type="module" src="src/main.js"></script>
+
+  <!-- 
+    ARCHITECTURE NOTES:
+    
+    This application uses a feature-based modular architecture:
+    
+    /src/core          - Core application logic (router, app bootstrap)
+    /src/features      - Individual features (password-generator, etc.)
+    /src/shared        - Shared utilities (DOM helpers, crypto utils)
+    /src/styles        - Global styles
+    
+    EXTENSION POINTS:
+    
+    To add a new feature:
+    1. Create a new folder in /src/features/your-feature/
+    2. Add index.js with an init() function
+    3. Register it in src/core/app.js FEATURES array
+    4. No changes to existing code required!
+    
+    SECURITY DECISIONS:
+    
+    1. Web Crypto API (crypto.getRandomValues) used exclusively for random generation
+    2. Math.random() is NEVER used for security-sensitive operations
+    3. Fisher-Yates shuffle with secure randomness for password generation
+    4. Entropy calculation helps users understand password strength
+    5. No external dependencies reduces attack surface
+    6. Content Security Policy limits script execution
+    
+    ACCESSIBILITY:
+    
+    - Semantic HTML structure
+    - ARIA labels and roles
+    - Keyboard navigation support
+    - Focus visible states
+    - Reduced motion support
+    - Screen reader friendly
+  -->
+</body>
+</html>
